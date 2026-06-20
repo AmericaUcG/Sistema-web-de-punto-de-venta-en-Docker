@@ -1,0 +1,105 @@
+CREATE DATABASE POS;
+USE POS;
+
+CREATE TABLE Cajas (
+    ipCaja VARCHAR(15) PRIMARY KEY,
+    Nombre VARCHAR(20) NOT NULL
+);
+
+
+CREATE TABLE Servicios (
+    idServicio INT AUTO_INCREMENT PRIMARY KEY,
+    Nombre VARCHAR(20) NOT NULL
+) AUTO_INCREMENT = 6;
+
+
+CREATE TABLE MetodosPago (
+    idMetPa INT AUTO_INCREMENT PRIMARY KEY,
+    Nombre VARCHAR(20) NOT NULL
+) AUTO_INCREMENT = 1010;
+
+
+CREATE TABLE Arqueo (
+    idArqueo INT AUTO_INCREMENT PRIMARY KEY,
+    Cantidad INT NOT NULL,
+    Fecha DATETIME NOT NULL
+) AUTO_INCREMENT = 1122;
+
+
+CREATE TABLE Empleados (
+    idEmpleado INT AUTO_INCREMENT PRIMARY KEY,
+    Inicio_Labores DATETIME NOT NULL,
+    Nombre VARCHAR(50) NOT NULL,
+    ApPaterno VARCHAR(50) NOT NULL,
+    ApMaterno VARCHAR(50),
+    Cargo VARCHAR(50) NOT NULL,
+    RFC VARCHAR(13) UNIQUE NOT NULL,
+    Tienda VARCHAR(50) NOT NULL,
+    Direccion VARCHAR(100) NOT NULL,
+    Telefono INT NOT NULL,
+    Diferencias FLOAT,
+    Contraseña VARCHAR(255) NOT NULL
+) AUTO_INCREMENT = 1543;
+
+
+CREATE TABLE Productos (
+    idProducto INT AUTO_INCREMENT PRIMARY KEY,
+    Precio FLOAT NOT NULL,
+    Ingreso DATETIME NOT NULL,
+    Nombre VARCHAR(50) NOT NULL,
+    Tipo VARCHAR(50) NOT NULL,
+    Existencias INT NOT NULL
+) AUTO_INCREMENT = 9911;
+
+
+CREATE TABLE Ticket (
+    idTicket INT AUTO_INCREMENT PRIMARY KEY,
+    idServicio INT,
+    ipCaja VARCHAR(15),
+    Fecha DATETIME NOT NULL,
+    FOREIGN KEY (idServicio) REFERENCES Servicios(idServicio),
+    FOREIGN KEY (ipCaja) REFERENCES Cajas(ipCaja)
+) AUTO_INCREMENT = 100;
+
+
+CREATE TABLE Lista (
+    idLista INT AUTO_INCREMENT PRIMARY KEY,
+    idTicket INT,
+    idProducto INT,
+    Cantidad INT NOT NULL,
+    FOREIGN KEY (idTicket) REFERENCES Ticket(idTicket),
+    FOREIGN KEY (idProducto) REFERENCES Productos(idProducto)
+) AUTO_INCREMENT = 1034;
+
+
+CREATE TABLE Turno (
+    idTurno INT AUTO_INCREMENT PRIMARY KEY,
+    idEmpleado INT,
+    Apertura DATETIME NOT NULL,
+    Cierre DATETIME NOT NULL,
+    Abrió INT,
+    Total_Efectivo FLOAT NOT NULL,
+    Total_Electrónico FLOAT NOT NULL,
+    ipCaja VARCHAR(15),
+    FOREIGN KEY (idEmpleado) REFERENCES Empleados(idEmpleado),
+    FOREIGN KEY (Abrió) REFERENCES Empleados(idEmpleado),
+    FOREIGN KEY (ipCaja) REFERENCES Cajas(ipCaja)
+) AUTO_INCREMENT = 4356;
+
+
+CREATE TABLE TurnoArqueo (
+    idTurnoArqueo INT AUTO_INCREMENT PRIMARY KEY,
+    idTurno INT,
+    idArqueo INT,
+    FOREIGN KEY (idTurno) REFERENCES Turno(idTurno),
+    FOREIGN KEY (idArqueo) REFERENCES Arqueo(idArqueo)
+);
+
+
+CREATE TABLE Pago (
+    idPago INT AUTO_INCREMENT PRIMARY KEY,
+    idTicket INT,
+    idMetPa INT,
+    FOREIGN KEY (idTicket) REFERENCES Ticket(idTicket),
+    FOREIGN KEY (idMetPa) REFERENCES MetodosPago(idMetPa)
+) AUTO_INCREMENT = 1021;

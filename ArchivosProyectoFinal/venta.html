@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interfaz de Cajero</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Librerías para generar el PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h2>Sistema de Ventas</h2>
+        <div class="search-box">
+            <label for="idProducto">Código del Producto:</label>
+            <input type="number" id="idProducto" placeholder="Ingrese el ID del producto" onkeypress="if(event.key === 'Enter') buscarProducto()">
+        </div>
+        
+        <!-- Modal de información del producto -->
+        <div id="modalProducto" class="modal">
+            <div class="modal-content">
+                <h3>Información del Producto</h3>
+                <p id="cantidadContainer"><strong id="cantidadTexto"></strong> <input type="number" id="cantidadProducto" value="1" min="1"></p>
+                <p><strong>Nombre:</strong> <span id="nombreProducto">-</span></p>
+                <p><strong>Precio Unitario:</strong> <span id="precioProducto">$0.00</span></p>
+                <button onclick="aceptarProducto()">Aceptar</button>
+                <button onclick="cerrarModal()">Cancelar</button>
+            </div>
+        </div>
+        
+        <!-- Tabla de productos -->
+        <table id="tablaProductos">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Artículo</th>
+                    <th>Cant</th>
+                    <th>Precio U</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="tablaBody">
+                <!-- Productos agregados aparecerán aquí -->
+            </tbody>
+        </table>
+
+        <!-- Totales -->
+	<div class="resumenVenta">
+	    <div class="resumen-linea">
+	        <label>Subtotal: </label><span id="subtotal">$0.00</span>
+	    </div>
+	    <div class="resumen-linea">
+	        <label>IVA (16%): </label><span id="iva">$0.00</span>
+	    </div>
+	    <div class="resumen-linea">
+	        <label>Total: </label><span id="total">$0.00</span>
+	    </div>
+	</div>
+        <button id="btnCerrarVenta" onclick="cerrarVenta()">F1 | Cerrar Venta</button>
+        <!-- Botón Multiplicar -->
+        <button id="btnMultiplicar" onclick="activarMultiplicador()">F2 | Multiplicar</button>
+        <button id="btnChecarPrecio" onclick="activarChecarPrecio()">F3 | Checar Precio</button>
+        <div class="btn-container">
+        	<button id="btnRepetir" onclick="repetirUltimoProducto()">F4 | Repetir</button>
+        	<button id="btnRegistroArqueo" onclick="registroArqueo()">F8 | Registro Arqueo</button>
+        	<button id="btnServicios" onclick="servicios()">F10 | Servicios</button>
+        </div>
+        <!-- Nuevos botones debajo del botón Multiplicar -->
+        <div class="btn-container">
+            <button id="btnCancelarArticulo" onclick="cancelarArticulo()">F5 | Cancelar Artículo</button>
+            <button id="btnCancelarVenta" onclick="cancelarVenta()">F6 | Cancelar Venta</button>
+            <button id="btnCerrarTurno" onclick="cerrarTurno()">F7 | Cerrar Turno</button>
+             <button id="btnArqueo" onclick="arqueo()">F9 | Arqueo</button>
+        </div>
+    </div>
+    <script src="scriptProducto.js"></script>
+</body>
+</html>

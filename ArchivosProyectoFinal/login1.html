@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login de Empleado</title>
+    <link rel="stylesheet" href="styles.css"> <!-- Aquí se incluye tu archivo CSS -->
+</head>
+<body>
+    <div class="container"> <!-- Agregué una clase container para centrar el formulario -->
+        <h2>Login de Empleado</h2>
+        <form action="login_process.php" method="POST">
+            <label for="idEmpleado">Número de empleado:</label><br>
+            <input type="text" id="idEmpleado" name="idEmpleado" required><br><br>
+
+            <label for="Contraseña">Contraseña:</label><br>
+            <input type="password" id="Contraseña" name="Contraseña" required><br><br>
+
+            <input type="submit" value="Iniciar Sesión">
+        </form>
+    </div> <!-- Fin del div container -->
+</body>
+</html>

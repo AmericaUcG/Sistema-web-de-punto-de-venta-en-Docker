@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login de Cajero</title>
+    <link rel="stylesheet" href="styles.css"> <!-- Añadir el archivo de estilos CSS -->
+    <script>
+        // Limpiar el localStorage al ingresar a la página de login
+        window.onload = function() {
+            localStorage.clear();  // Esto vacía todo el localStorage
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Login de Cajero</h2>
+        <form action="login2_process.php" method="POST">
+            <div class="form-group">
+                <label for="idEmpleado">ID de Empleado:</label><br>
+                <input type="text" id="idEmpleado" name="idEmpleado" required><br><br>
+            </div>
+            <div class="form-group">
+                <label for="Contraseña">Contraseña:</label><br>
+                <input type="password" id="Contraseña" name="Contraseña" required><br><br>
+                <input type="hidden" name="idGerente" id="idGerenteInput"> <!-- Campo oculto para idGerente -->
+            </div>
+            <input type="submit" value="Iniciar Sesión">
+        </form>
+    </div>
+<script>
+        // Obtener el idGerente de la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const idGerente = urlParams.get('idGerente');
+
+        if (idGerente) {
+            console.log('idGerente encontrado en la URL:', idGerente);
+            document.getElementById('idGerenteInput').value = idGerente; // Asignar al campo oculto
+        } else {
+            console.error('idGerente no encontrado en la URL.');
+            alert('No se encontró el idGerente en la URL.');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pago de Servicios</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; text-align: center; }
+        .container { display: none; padding: 20px; background: white; width: 50%; margin: auto; border-radius: 10px; box-shadow: 0px 0px 10px #ccc; }
+        .visible { display: block; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        table, th, td { border: 1px solid black; }
+        th, td { padding: 10px; text-align: left; }
+        .form-group { margin-bottom: 15px; text-align: left; }
+        .form-group label { display: block; font-weight: bold; }
+        .form-group input { width: calc(100% - 20px); padding: 8px; border: 1px solid #ccc; border-radius: 5px; }
+        button { margin-top: 10px; padding: 10px; border: none; background-color: #007bff; color: white; cursor: pointer; border-radius: 5px; }
+        button:hover { background-color: #0056b3; }
+        .cancelar { background-color: #dc3545; }
+        .cancelar:hover { background-color: #c82333; }
+    </style>
+     <!-- Librerías para generar el PDF -->
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+</head>
+<body>
+    <div id="servicios" class="container visible">
+        <h2>Selecciona un servicio</h2>
+        <table>
+            <tr><th>Servicio</th><th>Seleccionar</th></tr>
+            <tr><td id="servicio-agua">Agua</td><td><button onclick="seleccionarServicio('agua')">Seleccionar</button></td></tr>
+            <tr><td id="servicio-luz">Luz</td><td><button onclick="seleccionarServicio('luz')">Seleccionar</button></td></tr>
+            <tr><td id="servicio-gas">Gas</td><td><button onclick="seleccionarServicio('gas')">Seleccionar</button></td></tr>
+            <tr><td id="servicio-izzi">Izzi</td><td><button onclick="seleccionarServicio('izzi')">Seleccionar</button></td></tr>
+            <tr><td id="servicio-telmex">TELMEX</td><td><button onclick="seleccionarServicio('telmex')">Seleccionar</button></td></tr>
+            <tr><td id="servicio-totalplay">Total Play</td><td><button onclick="seleccionarServicio('totalplay')">Seleccionar</button></td></tr>
+        </table>
+        <button onclick="cancelar()" class="cancelar">Cancelar</button>
+    </div>
+    
+    <div id="detallePago" class="container">
+        <h2>Detalles del Pago</h2>
+        <div class="form-group">
+            <label>Referencia:</label>
+            <input type="text" id="referencia">
+        </div>
+        <div class="form-group">
+            <label>Confirmación:</label>
+            <input type="text" id="confirmacion">
+        </div>
+        <div class="form-group">
+            <label>Importe Pagado:</label>
+            <input type="number" id="importe">
+        </div>
+        <div class="form-group">
+            <label>Confirmar Importe:</label>
+            <input type="number" id="importeConfirmado">
+        </div>
+        <div class="form-group">
+            <label>Importe Recibido:</label>
+            <input type="number" id="importeRecibido">
+        </div>
+        <button onclick="confirmarPago()">Aceptar</button>
+        <p id="mensajePago" style="color: green; font-weight: bold; display: none;">Pago realizado correctamente.</p>
+    </div>
+    <script src="servicios.js"></script>
+</body>
+</html>

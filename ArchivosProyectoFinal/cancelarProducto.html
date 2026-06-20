@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancelar Producto</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+document.addEventListener('keydown', function (event) {
+    switch (event.key) {
+        case 'Enter': // Aceptar
+            cancelarProducto();
+            break;
+        case 'Escape': // Cancelar y regresar a venta
+            regresarAVenta();
+            break;
+    }
+});
+
+
+        let productos = [];
+        let resumen = { subtotal: 0, iva: 0, total: 0 };
+        document.addEventListener("DOMContentLoaded", function() {
+    		cargarDatosDesdeVenta();
+	});
+
+function cargarDatosDesdeVenta() {
+    let productos = JSON.parse(localStorage.getItem("productos")) || [];
+    let resumen = JSON.parse(localStorage.getItem("resumen")) || { subtotal: "0.00", iva: "0.00", total: "0.00" };
+
+    console.log("Productos cargados:", productos);
+
+    const tablaBody = document.getElementById("tablaBody");
+    tablaBody.innerHTML = "";
+
+    let nuevoSubtotal = 0;
+
+    productos.forEach(prod => {
+        let precioU = limpiarNumero(prod.precioU);
+        let total = limpiarNumero(prod.total);
+
+        nuevoSubtotal += total; // Sumar correctamente los valores numéricos
+
+        let fila = `<tr>
+            <td>${prod.id}</td>
+            <td>${prod.nombre}</td>
+            <td>${prod.cantidad}</td>
+            <td>${formatearMoneda(precioU)}</td>
+            <td>${formatearMoneda(total)}</td>
+        </tr>`;
+        tablaBody.innerHTML += fila;
+    });
+
+    let nuevoIVA = (nuevoSubtotal * 0.16).toFixed(2);
+    let nuevoTotal = (nuevoSubtotal + parseFloat(nuevoIVA)).toFixed(2);
+
+    document.getElementById("subtotal").innerText = formatearMoneda(nuevoSubtotal);
+    document.getElementById("iva").innerText = formatearMoneda(nuevoIVA);
+    document.getElementById("total").innerText = formatearMoneda(nuevoTotal);
+
+    // Guardar resumen actualizado en localStorage
+    let resumenActualizado = { subtotal: nuevoSubtotal, iva: nuevoIVA, total: nuevoTotal };
+    localStorage.setItem("resumen", JSON.stringify(resumenActualizado));
+}
+// Función para limpiar valores y asegurarse de que sean números
+function limpiarNumero(valor) {
+    if (typeof valor === "string") {
+        return parseFloat(valor.replace("$", "").trim()) || 0;
+    }
+    return valor || 0;
+}
+
+// Función para formatear con signo de moneda
+function formatearMoneda(valor) {
+    return `$${parseFloat(valor).toFixed(2)}`;
+}
+function actualizarResumen() {
+    let subtotal = 0;
+
+    // Obtener los productos desde localStorage
+    let productos = JSON.parse(localStorage.getItem("productos")) || [];
+
+    console.log("Productos en resumen:", productos); // <-- Verifica los valores cargados
+
+    // Sumar correctamente el total de cada producto
+    productos.forEach(prod => {
+        let totalProducto = prod.total
+        totalProducto = parseFloat(totalProducto); // Convertir a número
+        console.log(`Producto: ${prod.nombre}, Total limpio: ${totalProducto}`); // <-- Verifica cada total
+        
+        if (!isNaN(totalProducto)) {
+            subtotal += totalProducto;
+        }
+    });
+
+    // Si subtotal es NaN, se reinicia en 0
+    if (isNaN(subtotal)) subtotal = 0;
+
+    // Calcular IVA (16% del subtotal)
+    let iva = subtotal * 0.16;
+    let total = subtotal + iva;
+
+    // Redondear valores a 2 decimales
+    subtotal = subtotal.toFixed(2);
+    iva = iva.toFixed(2);
+    total = total.toFixed(2);
+
+    // Mostrar en consola para depuración
+    console.log(`Subtotal: ${subtotal}, IVA: ${iva}, Total: ${total}`);
+
+    // Actualizar en el HTML
+    document.getElementById("subtotal").innerText = `$${subtotal}`;
+    document.getElementById("iva").innerText = `$${iva}`;
+    document.getElementById("total").innerText = `$${total}`;
+
+    // Guardar los valores en localStorage
+    localStorage.setItem("resumen", JSON.stringify({ subtotal, iva, total }));
+}
+
+function cancelarProducto() {
+    const codigo = document.getElementById("codigoProducto").value.trim();
+
+    // Hacer la solicitud AJAX para buscar el producto en la base de datos
+    fetch(`buscarProducto.php?codigo=${codigo}`)
+        .then(response => response.json())  // Obtener la respuesta en formato JSON
+        .then(data => {
+            if (data.error) {
+                alert(data.error);  // Mostrar un mensaje si el producto no es encontrado
+            } else {
+                // Verificar que 'data.precio' es un número y convertirlo
+                const precio = parseFloat(data.precio);
+                let productos = JSON.parse(localStorage.getItem("productos")) || [];
+                
+                // Buscar el producto en los registros de venta
+                let productoEnTabla = productos.filter(prod => prod.nombre === data.nombre);
+
+                // Si no se encuentra el producto en la tabla
+                if (productoEnTabla.length === 0) {
+                    alert(`El producto ${data.nombre} no está en los registros, no se puede cancelar.`);
+                    return;
+                }
+
+                // Verificar si el producto ya ha sido completamente cancelado
+                let cantidadVendida = 0;
+                let cantidadCancelada = 0;
+
+                // Recorrer todos los productos y separar las cantidades vendidas y canceladas
+                productoEnTabla.forEach(prod => {
+                    if (prod.cantidad > 0) {
+                        cantidadVendida += prod.cantidad;  // Sumar solo las cantidades vendidas
+                    } else if (prod.cantidad < 0) {
+                        cantidadCancelada += Math.abs(prod.cantidad);  // Sumar solo las cancelaciones (usando abs para hacerlo positivo)
+                    }
+                });
+
+                // Verificar si ya se canceló toda la cantidad vendida
+                let cantidadRestante = cantidadVendida - cantidadCancelada;
+
+                if (cantidadRestante <= 0) {
+                    alert(`El producto ${data.nombre} ya ha sido cancelado completamente.`);
+                    return;
+                }
+
+                // Si pasa todas las verificaciones, agregar la cancelación del producto
+                const nuevoId = productos.length + 1;
+
+                // Formatear los valores de precio y total con el signo de dólar y dos decimales
+                const precioFormateado = `$${precio.toFixed(2)}`;
+                const totalFormateado = `$${(-precio).toFixed(2)}`;
+
+                productos.push({
+                    id: nuevoId,               // Asignar el número de artículo incrementado
+                    nombre: data.nombre,       // Nombre del producto obtenido de la BD
+                    cantidad: -1,              // Cantidad cancelada
+                    precioU: precioFormateado,      // Precio del producto
+                    total: totalFormateado       // Total cancelado (negativo)
+                });
+
+                // Actualizar subtotal, IVA y total
+                let subtotal = 0;
+                let iva = 0;
+                let total = 0;
+
+                productos.forEach(prod => {
+                    const precioUnitario = parseFloat(prod.precioU);
+                    const cantidad = prod.cantidad;
+                    subtotal += precioUnitario * cantidad;  // Sumar el valor total de cada producto (cantidad * precio unitario)
+                });
+
+                // Calcular el IVA (por ejemplo, 16%)
+                iva = subtotal * 0.16;
+
+                // El total es la suma del subtotal y el IVA
+                total = subtotal + iva;
+
+                // Guardar los productos y los nuevos valores en el localStorage
+                localStorage.setItem("productos", JSON.stringify(productos));
+                localStorage.setItem("subtotal", subtotal.toFixed(2));
+                localStorage.setItem("iva", iva.toFixed(2));
+                localStorage.setItem("total", total.toFixed(2));
+
+                // Recargar la tabla de productos y actualizar totales
+                actualizarResumen();
+                cargarDatosDesdeVenta();
+            }
+        })
+        .catch(error => {
+            console.error('Error al buscar el producto:', error);
+            alert('Hubo un error al intentar buscar el producto.');
+        });
+
+    // Limpiar el campo de entrada después de la búsqueda
+    document.getElementById("codigoProducto").value = "";
+}
+
+
+function regresarAVenta() {
+    // Asegurarse de que los productos estén actualizados antes de regresar
+    let productos = JSON.parse(localStorage.getItem("productos")) || [];
+    localStorage.setItem("productos", JSON.stringify(productos));
+    window.location.href = "venta.html";
+}
+
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <h3>Código del Producto</h3>
+            <input type="number" id="codigoProducto" placeholder="Ingrese el código">
+            <div>
+                <button onclick="cancelarProducto()">Aceptar</button>
+                <button onclick="regresarAVenta()">Cancelar</button>
+            </div>
+        </div>
+        
+        <div class="right-panel">
+            <table id="tablaProductos" border="1">
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Artículo</th>
+                        <th>Cant</th>
+                        <th>Precio U</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaBody"></tbody>
+            </table>
+            
+            <div id="resumenVenta">
+                <p>Subtotal: <span id="subtotal">0.00</span></p>
+                <p>IVA (16%): <span id="iva">0.00</span></p>
+                <p>Total: <span id="total">0.00</span></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

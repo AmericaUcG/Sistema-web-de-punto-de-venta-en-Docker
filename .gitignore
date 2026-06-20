@@ -1,0 +1,28 @@
+# Docker
+docker-data/
+volumes/
+
+# Python
+venv/
+env/
+lib/
+lib64/
+__pycache__/
+*.pyc
+
+# AWS
+.aws/
+
+# Variables sensibles
+.env
+
+# Logs
+*.log
+
+# Build
+build/
+dist/
+
+# Sistema
+.DS_Store
+Thumbs.db

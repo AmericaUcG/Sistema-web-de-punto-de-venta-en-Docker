@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Empleado</title>
+    <script>
+        // Validación de campos
+        function validateForm() {
+            let nombre = document.forms["employeeForm"]["Nombre"].value;
+            let apellidoPaterno = document.forms["employeeForm"]["ApPaterno"].value;
+            let telefono = document.forms["employeeForm"]["Telefono"].value;
+            let rfc = document.forms["employeeForm"]["RFC"].value;
+            let direccion = document.forms["employeeForm"]["Direccion"].value;
+            let contraseña = document.forms["employeeForm"]["Contraseña"].value;
+
+            // Validaciones
+            if (nombre == "" || apellidoPaterno == "" || telefono == "" || rfc == "" || direccion == "" || contraseña == "") {
+                alert("Todos los campos son obligatorios.");
+                return false;
+            }
+
+            // Validación de teléfono (solo números)
+            if (isNaN(telefono)) {
+                alert("El teléfono debe ser un número.");
+                return false;
+            }
+
+            // Validación RFC (solo números y letras)
+            let rfcRegex = /^[A-Z0-9]{13}$/;
+            if (!rfc.match(rfcRegex)) {
+                alert("El RFC debe ser de 13 caracteres alfanuméricos.");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <h1>Formulario de Empleado Nuevo</h1>
+    <form name="employeeForm" action="process.php" method="POST" onsubmit="return validateForm()">
+        <label for="Nombre">Nombre:</label><br>
+        <input type="text" id="Nombre" name="Nombre" required><br><br>
+
+        <label for="ApPaterno">Apellido Paterno:</label><br>
+        <input type="text" id="ApPaterno" name="ApPaterno" required><br><br>
+
+        <label for="ApMaterno">Apellido Materno:</label><br>
+        <input type="text" id="ApMaterno" name="ApMaterno"><br><br>
+
+        <label for="Telefono">Teléfono:</label><br>
+        <input type="text" id="Telefono" name="Telefono" required><br><br>
+
+        <label for="RFC">RFC:</label><br>
+        <input type="text" id="RFC" name="RFC" required><br><br>
+
+        <label for="Direccion">Dirección:</label><br>
+        <input type="text" id="Direccion" name="Direccion" required><br><br>
+
+        <label for="Contraseña">Contraseña:</label><br>
+        <input type="password" id="Contraseña" name="Contraseña" required><br><br>
+
+        <input type="submit" value="Registrar Empleado">
+    </form>
+</body>
+</html>

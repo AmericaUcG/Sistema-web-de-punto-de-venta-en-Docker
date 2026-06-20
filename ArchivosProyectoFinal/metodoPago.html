@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punto de Venta</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 400px;
+        }
+        h2 {
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: right;
+            margin-bottom: 10px;
+        }
+        .buttons {
+            text-align: center;
+            margin-top: 15px;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .accept {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .cancel {
+            background-color: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Cerrar Venta</h2>
+        <div class="total">Total de la Venta: <strong id="totalVenta">$0.00</strong></div>
+        <table>
+            <tr>
+                <th>Clave</th>
+                <th>Tipo</th>
+                <th>Importe</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Efectivo</td>
+                <td><input type="text" id="efectivo" value="0.00"></td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Tarjeta de Débito</td>
+                <td><input type="text" id="debito" value="0.00"></td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Tarjeta de Crédito</td>
+                <td><input type="text" id="credito" value="0.00"></td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>Código QR</td>
+                <td><input type="text" id="qr" value="0.00"></td>
+            </tr>
+        </table>
+        <div class="total">Importe Pagado: <strong id="importePagado">$0.00</strong></div>
+        <div class="total">Cambio: <strong id="cambio">$0.00</strong></div>
+        <div class="buttons">
+            <button class="accept" id="btnAceptar">Aceptar</button>
+            <button class="cancel" id="btnCancelar">Cancelar</button>
+        </div>
+    </div>
+    <script src="metodoPago.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>

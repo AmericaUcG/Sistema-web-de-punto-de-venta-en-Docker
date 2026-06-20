@@ -1,0 +1,28 @@
+# Docker / Linux environment
+.docker/
+.cache/
+.local/
+.oh-my-zsh/
+.ssh/
+
+# Cloud config
+.aws
+.azure
+
+# Python envs
+venv/
+proyecto/
+proyecto_POS/
+bin/
+lib/
+lib64/
+include/
+pyvenv.cfg
+
+# Cache
+__pycache__/
+*.pyc
+
+# Temp
+*.swp
+*.log
